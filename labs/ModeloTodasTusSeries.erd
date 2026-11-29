@@ -57,11 +57,11 @@ entity Idioma{
 }
 
 weak relationship pertenece_a {
-    Serie[1..N] -> Temporada[1..N]
+    Serie[1..1] -> Temporada[1..N]
 }
 
 weak relationship contiene {
-    Temporada[1..N] -> Episodio[1..N]
+    Temporada[1..1] -> Episodio[1..N]
 }
 
 relationship audio_disponible{
@@ -74,5 +74,103 @@ relationship subtitulos_disponibles{
 
 entity Persona{
     id_persona key
-    
+    nombre
+    apellido 
+    fecha_nacimiento 
+    nacionalidad 
+    bio
+}
+
+hierarchy por_tipo_persona Persona total overlapping
+
+entity Creador extends por_tipo_persona{
+    id_persona key
+}
+
+entity Director extends por_tipo_persona{
+    id_persona key
+}
+
+entity Interprete extends por_tipo_persona{
+    id_persona key
+    nombre_artistico 
+}
+
+relationship ha_creado {
+    Creador[1..N] -> Serie[1..N]
+}
+
+relationship dirige_episodio{
+    Director[1..N] -> Episodio[1..N]
+}
+
+
+entity Personaje{
+    id_personaje key
+    nombre
+    descripcion
+}
+
+relationship actuacion {
+    Interprete[1..N] -> Personaje[1..N] -> Episodio[1..N]
+    minutos
+    version_del_personaje
+}
+
+entity Plataforma{
+    id_plataforma key
+    nombre_comercial
+    url
+}
+
+weak entity Derechos_Emision{
+    fecha_inicio partial-key
+    fecha_fin
+}
+
+weak relationship licencia_plataforma{
+    Plataforma[1..1] -> Derechos_Emision[1..N]
+}
+
+weak relationship derechos_serie{
+    Serie[1..1] -> Derechos_Emision [1..N]
+}
+
+entity Usuario{
+    id_usuario key
+    email
+    nombre_usuario 
+}
+
+weak entity Lista{
+    numero_lista partial-key
+    nombre 
+    descripcion
+}
+
+relationship favorita{
+    Usuario[0..N] -> Plataforma [0..N]
+}
+
+relationship valora_serie{
+    Usuario[0..N]-> Serie[0..N]
+    puntuacion
+    comentario 
+}
+
+relationship valora_episodio{
+    Usuario[0..N] -> Episodio [0..N]
+    puntuacion
+}
+
+weak relationship crea_lista{
+    Usuario[1..1] -> Lista[0..N]
+}
+
+relationship incluye_serie{
+    Lista[0..N]-> Serie[0..N]
+}
+
+relationship compartida_con{
+    Usuario[0..N]->Lista[0..N]
 }
