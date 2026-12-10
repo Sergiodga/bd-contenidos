@@ -1,0 +1,65 @@
+erdiagram Model
+notation=crowsfoot
+
+
+entity Pais{
+    codigo_pais key
+    nombre
+}
+
+entity Localidad{
+    codigo_localidad key
+    nombre
+}
+
+entity Viaje_Organizado{
+    codigo_viaje key
+    nombre
+    descripcion
+}
+
+entity Etapa{
+    codigo_etapa key
+    nombre
+    descripcion
+    duracion_dias
+}
+
+entity Atraccion{
+    codigo_atraccion key
+    nombre
+    descripcion
+}
+
+entity Tipo_Atraccion{
+    codigo_tipo key
+    nombre
+    descripcion
+}
+
+relationship situada_en{
+    Pais[1..1] -> Localidad[0..N]
+}
+
+relationship incluye_etapa{
+    Viaje_Organizado[1..N] -> Etapa[1..N]
+    orden_etapa
+}
+
+relationship se_aloja_en{
+    Etapa[0..N] -> Localidad[1..1]
+    numero_estrellas
+}
+
+relationship es_de_tipo{
+    Atraccion[0..N] -> Tipo_Atraccion[1..N]
+}
+
+relationship ubicada_en{
+    Atraccion[0..N] -> Localidad[1..1]
+}
+
+relationship visita{
+    Etapa[0..N] -> Atraccion[0..N]
+    orden_visita
+}

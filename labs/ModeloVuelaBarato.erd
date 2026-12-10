@@ -1,0 +1,166 @@
+erdiagram ModeloVuelaBarato
+notation = crowsfoot
+
+entity Aeropuerto{
+    codigo_iata key
+    nombre
+}
+
+weak entity Terminal{
+    codigo_terminal partial-key
+    nombre
+}
+
+entity Pais{
+    codigo_pais key
+    nombre
+}
+
+entity Ciudad{
+    codigo_ciudad key
+    nombre
+}
+
+relationship pertenece_a{
+    Pais[1..1] -> Ciudad[0..N]
+}
+
+relationship ubicado_en{
+    Ciudad[1..1] -> Aeropuerto[0..N]
+}
+
+weak relationship tiene_terminal{
+    Aeropuerto[1..1] -> Terminal[1..N]
+}
+
+
+
+entity Ruta{
+    codigo_ruta key
+    distancia_km
+}
+
+entity Aerolinea{
+    codigo_iata key
+    nombre_comercial
+    url
+}
+
+entity Avion{
+    matricula key
+    modelo
+    capacidad
+}
+
+weak entity Vuelo{
+    numero_vuelo partial-key
+    fecha partial-key
+    hora_salida
+    hora_llegada
+    estado
+}
+
+relationship tiene_origen{
+    Aeropuerto[1..1] -> Ruta[0..N]
+}
+
+relationship tiene_destino{
+    Aeropuerto[1..1] -> Ruta[0..N]
+}
+
+weak relationship opera{
+    Aerolinea[1..1] -> Vuelo[0..N]
+}
+
+relationship se_basa_en{
+    Ruta[1..1] -> Vuelo[0..N]
+}
+
+relationship operado_con{
+    Avion[1..1] -> Vuelo[0..N]
+}
+
+relationship sale_de{
+    Terminal[1..1] -> Vuelo[0..N]
+}
+
+relationship llega_a{
+    Terminal[1..1] -> Vuelo[0..N]
+}
+
+relationship conecta_con{
+    Vuelo[0..N | "Previo"] -> Vuelo[0..N | "Conexion"]
+    tipo_conexion
+}
+
+weak entity Asiento{
+    numero_asiento partial-key
+    precio
+}
+
+entity Ventaja{
+    codigo_ventaja key
+    descripcion
+}
+
+weak relationship dispone_de{
+    Vuelo[1..1] -> Asiento[1..N]
+}
+
+relationship incluye{
+    Asiento[0..N] -> Ventaja[0..N]
+    coste_adicional
+}
+
+entity Cliente{
+    id_cliente key
+    dni unique
+    email unique
+    nombre
+    apellido_1
+    apellido_2
+    telefono
+}
+
+hierarchy por_tipo_cliente Cliente partial overlapping
+
+entity Pasajero extends por_tipo_cliente{
+    id_cliente key
+    fecha_nacimiento
+}
+
+entity Comprador extends por_tipo_cliente{
+    id_cliente key
+    direccion_facturacion
+}
+
+relationship tiene_nacionalidad{
+    Pais[1..1] -> Pasajero[0..N]
+}
+
+entity Reserva{
+    localizador key
+    fecha_reserva
+    importe_pagado
+}
+
+entity Billete{
+    codigo_billete key
+    peticiones_especiales
+}
+
+relationship pagada_por{
+    Reserva[1..N] -> Comprador[1..1]
+}
+
+relationship es_titular_de{
+    Pasajero[1..1] -> Billete[1..N]
+}
+
+relationship corresponde_a{
+    Billete[0..1] -> Asiento[1..1]
+}
+
+relationship agrupa{
+    Reserva[1..1] -> Billete[1..N]
+}
