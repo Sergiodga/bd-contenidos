@@ -1,0 +1,20 @@
+DISEÑO E/R
+Bloque A (máximo 2): Fallo L12 (La entidad terminal debería de ser una entidad débil por dependencia de existencia e identificación) -> 2 - 0'75 = 1'25
+Bloque B (máximo 4): Fallos L9 (La relación recursiva "conecta_con" está bien hecha, pero situada en "Avión" en vez de en "Vuelo") y L7 (La relación "conecta_con" no posee el atributo "tipo_conexion") -> 4 - (0'75 * 2) = 2'5
+Bloque C (máximo 2): Ningún fallo -> 2
+Bloque D (máximo 2): Ningún fallo -> 2
+Bloque E (máximo 3): Fallos M7 (falta la relación "agrupa"  entre "Reserva" y "Billete") y L9 (Misma razón que en el bloque B, la relación "corresponde_a" tiene cardinalidad correcta pero conecta "Asiento" con "Pasajero", en vez de "Asiento con "Billete" -> 3 - (1'5 + 0'75) = 0'75
+Total del diseño E/R: 1'25 + 2'5 + 2 + 2 + 0'75 = 8'5 (Si Total del diseño E/R >=10 -> 10. Si Total del diseño E/R < 10 -> Total del diseño E/R)
+
+PASO A RELACIONAL Y PREGUNTAS
+Paso a relacional (máximo 5): [Edicion_Fisica (falta el atributo nombre_edicion y borrado de la clave externa videojuego incorrecto) - 10%] -> 5 * 0,9 = 4'5
+Pregunta 1 (máximo 2,5): Está bien razonado, aunque en la primera justificación no hable de la fecha de inicio de los periodos de venta para el historico, no creo que sea necesario si ya se justifica con con que el precio actual va determinado por el vendedor y la edición física de forma simultánea -> 2'5
+Pregunta 2 (máximo 2,5): Justifico con el hecho de que esto se harái si no consultasemos mucho el precio actual pero no digo lo de cuando hay pocas ediciones actuales en venta, aunque si hable de la "fecha_fin" a null -> 1'25
+Total paso a relacional y preguntas: 4'5 + 2'5 + 1'25 = 8'25
+
+CALIFICACIÓN FINAL: (Nota diseño E/R × 0,8) + (Nota paso a relacional y preguntas × 0,2)
+
+8'5 * 0'8 + 8'25 * 0'2 = 8'45
+
+REFLEXIÓN PERSONAL:
+...
