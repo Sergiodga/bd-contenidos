@@ -17,4 +17,4 @@ CALIFICACIÓN FINAL: (Nota diseño E/R × 0,8) + (Nota paso a relacional y pregu
 8'5 * 0'8 + 8'25 * 0'2 = 8'45
 
 REFLEXIÓN PERSONAL:
-...
+Creo que el examen en general esta bastante bien, no me resultó complicado ni mucho menos, algunos fallos son de no haber estado atento o no pararme a pensar un momento en lo que leía, o fallos tontos de no equivocarme y conectar entidades que no son, la parte de teoría aunque no esté perfecta considero que con repasar un poco los conceptos y tener claro todo sería suficiente. Con algo de repaso ya estaría preparado para el examen y creo que con haber atendido en clase con toda la cantidad de trabajo que hemos dedicado al modelo entidad-relación no creo que sea un problema el ejercicio de examen.
